@@ -1,0 +1,18 @@
+{
+  "registered_name": "Corvane Records Care LLC",
+  "registration_number": "TEST-REG-0001",
+  "ein": "00-0000000",
+  "address": "100 Example Way, Springfield",
+  "status": "active",
+  "date_registered": "2017-03-14",
+  "officers": [
+    {
+      "name": "Morgan Ellery",
+      "role": "Managing Member"
+    },
+    {
+      "name": "Priya Nandakumar",
+      "role": "Operations Director"
+    }
+  ]
+}

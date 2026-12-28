@@ -1,0 +1,16 @@
+{
+  "business_name": "Corvane Records Care LLC",
+  "registration_number": "TEST-REG-0001",
+  "score": 76,
+  "score_scale_max": 100,
+  "open_debts": [
+    {
+      "type": "vehicle leases",
+      "outstanding": 210000,
+      "monthly_payment": 8000
+    }
+  ],
+  "monthly_repayments": 8000,
+  "late_payments": 0,
+  "defaults": 0
+}

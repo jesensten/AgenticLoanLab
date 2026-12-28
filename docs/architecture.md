@@ -109,6 +109,10 @@ Names follow the
 13. There is screening on the customer side and on the internal side.
 14. What the customer enters in the form is stored as a record with normalized
     fields. The internal side works from that record.
+15. The business registry and credit report are fetched automatically before an
+    officer sees the case.
+16. Account history is the bank's own and is trusted, apart from text that
+    payers typed.
 
 ## Proposed, not yet agreed
 

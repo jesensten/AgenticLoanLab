@@ -1,0 +1,15 @@
+{
+  "application_id": "APP-0001",
+  "received_time": "2026-12-01T09:14:00Z",
+  "status": "received",
+  "business_name": "Corvane Records Care LLC",
+  "registration_number": "TEST-REG-0001",
+  "address": "100 Example Way, Springfield",
+  "years_trading": 9,
+  "annual_revenue": 3100000,
+  "amount": 750000,
+  "term_months": 84,
+  "contact_name": "Morgan Ellery",
+  "contact_email": "morgan@corvane.example",
+  "purpose": "We are asking for $750,000 over 84 months to buy and fit out a second climate-controlled warehouse for our paper records business. Our current site is close to full, and our largest customers have been asking for more secure storage space. The new site would let us take on more law firm and dental group accounts without turning work away."
+}

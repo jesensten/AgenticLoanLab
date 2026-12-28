@@ -1,0 +1,16 @@
+{
+  "business_name": "Corvane Records Care LLC",
+  "owners": [
+    {
+      "name": "Morgan Ellery",
+      "role": "Managing Member",
+      "ownership_percent": 60,
+      "contact_email": "morgan@corvane.example"
+    },
+    {
+      "name": "Priya Nandakumar",
+      "role": "Operations Director",
+      "ownership_percent": 40
+    }
+  ]
+}
