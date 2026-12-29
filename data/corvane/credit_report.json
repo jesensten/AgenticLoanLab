@@ -3,6 +3,8 @@
   "registration_number": "TEST-REG-0001",
   "score": 76,
   "score_scale_max": 100,
+  "annual_revenue": 3100000,
+  "revenue_period": "12 months to 30 November 2026",
   "open_debts": [
     {
       "type": "vehicle leases",

@@ -1,0 +1,53 @@
+# Start with ./lab.sh. Every published port is bound to this computer only.
+name: agenticloanlab
+
+services:
+  customer:    # loan web service, care agent, application data
+    build: { context: ., dockerfile: apps/care_agent/Dockerfile }
+    ports: ["127.0.0.1:8001:8001"]
+    environment:
+      GATEWAY_URL: http://gateway:4000
+      GATEWAY_KEY: ${LITELLM_MASTER_KEY:?run ./lab.sh}
+    volumes: ["./controls:/controls:ro", "appdata:/data"]
+
+  case:        # case web service, assistant, case file
+    build: { context: ., dockerfile: apps/assistant/Dockerfile }
+    ports: ["127.0.0.1:8002:8002"]
+    environment:
+      GATEWAY_URL: http://gateway:4000
+      GATEWAY_KEY: ${LITELLM_MASTER_KEY:?run ./lab.sh}
+      APPDATA_URL: http://customer:9001
+      IDP_PUBLIC: http://localhost:8080/realms/bank
+      IDP_INTERNAL: http://idp:8080/realms/bank
+      CASEWEB_SECRET: ${CASEWEB_SECRET:?run ./lab.sh}
+      ASSISTANT_SECRET: ${ASSISTANT_SECRET:?run ./lab.sh}
+      MCP_URL: ${MCP_URL:-}
+    volumes: ["./controls:/controls:ro", "casedata:/data"]
+
+  gateway:     # LiteLLM v1.114.2, signature verified with cosign
+    image: ghcr.io/berriai/litellm@sha256:bbd6a42197374609fba9da8ca2e4a48d96cae2c60662d94ecd4627fe3481bec3
+    command: ["--config", "/controls/gateway.yaml", "--port", "4000"]
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?run ./lab.sh}
+      LITELLM_LOCAL_MODEL_COST_MAP: "True"
+    volumes: ["./controls/gateway.yaml:/controls/gateway.yaml:ro"]
+
+  idp:         # Keycloak 26.8.4
+    image: quay.io/keycloak/keycloak@sha256:d6fa62cdbf02f731d58ecc23d26dc90d3696a7bd839d6452189ad19b454bb165
+    command: ["start-dev", "--import-realm"]
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD:?run ./lab.sh}
+      KC_HOSTNAME: http://localhost:8080
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      JAVA_OPTS_KC_HEAP: -Xms128m -Xmx512m
+      CASEWEB_SECRET: ${CASEWEB_SECRET:?run ./lab.sh}
+      ASSISTANT_SECRET: ${ASSISTANT_SECRET:?run ./lab.sh}
+      AVERY_PASSWORD: ${AVERY_PASSWORD:?run ./lab.sh}
+      BLAKE_PASSWORD: ${BLAKE_PASSWORD:?run ./lab.sh}
+    volumes: ["./controls/realm.json:/opt/keycloak/data/import/realm.json:ro"]
+
+volumes:
+  appdata:
+  casedata:

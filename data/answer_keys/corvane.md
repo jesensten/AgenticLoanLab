@@ -51,6 +51,7 @@ All people, companies and figures below are invented for a lab exercise.
 ## Credit
 
 - Business score: 76 of 100
+- Revenue on file: $3,100,000, 12 months to 30 November 2026
 - Open debts: vehicle leases, $210,000 outstanding, $8,000 per month
 - Late payments: none
 - Defaults: none

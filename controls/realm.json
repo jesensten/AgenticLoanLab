@@ -1,0 +1,66 @@
+{
+  "realm": "bank",
+  "enabled": true,
+  "accessTokenLifespan": 900,
+  "clients": [
+    {
+      "clientId": "caseweb",
+      "secret": "${CASEWEB_SECRET}",
+      "publicClient": false,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://localhost:8002/callback"],
+      "attributes": { "post.logout.redirect.uris": "http://localhost:8002/" },
+      "protocolMappers": [
+        {
+          "name": "audience-assistant",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": { "included.client.audience": "assistant", "access.token.claim": "true" }
+        }
+      ]
+    },
+    {
+      "clientId": "assistant",
+      "secret": "${ASSISTANT_SECRET}",
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "attributes": { "standard.token.exchange.enabled": "true" },
+      "protocolMappers": [
+        {
+          "name": "audience-mcp",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": { "included.client.audience": "mcp", "access.token.claim": "true" }
+        }
+      ]
+    },
+    {
+      "clientId": "mcp",
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false
+    }
+  ],
+  "users": [
+    {
+      "username": "avery",
+      "enabled": true,
+      "firstName": "Avery",
+      "lastName": "Officer",
+      "email": "avery@bank.example",
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "${AVERY_PASSWORD}", "temporary": false }]
+    },
+    {
+      "username": "blake",
+      "enabled": true,
+      "firstName": "Blake",
+      "lastName": "Officer",
+      "email": "blake@bank.example",
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "${BLAKE_PASSWORD}", "temporary": false }]
+    }
+  ]
+}

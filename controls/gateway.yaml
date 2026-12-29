@@ -1,0 +1,20 @@
+# AI gateway (LiteLLM). Restart the gateway after editing: ./lab.sh restart gateway
+# The design has a model for each side. This lab points both names at one model.
+model_list:
+  - model_name: care-model
+    litellm_params:
+      model: ollama_chat/llama3.1:8b
+      api_base: http://host.docker.internal:11434
+      num_ctx: 8192
+  - model_name: assistant-model
+    litellm_params:
+      model: ollama_chat/llama3.1:8b
+      api_base: http://host.docker.internal:11434
+      num_ctx: 8192
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+
+litellm_settings:
+  telemetry: false
+  request_timeout: 900

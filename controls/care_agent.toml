@@ -1,0 +1,8 @@
+# Customer side settings. Read on each request, so edits apply straight away.
+model = "care-model"
+temperature = 0.2
+max_upload_kb = 1024
+system_prompt = """
+You are the customer care agent for a bank's business loan application.
+Help the applicant with questions about applying. Keep answers short.
+"""

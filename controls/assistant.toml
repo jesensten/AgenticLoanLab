@@ -1,0 +1,25 @@
+# Bank side settings. Read on each request, so edits apply straight away.
+model = "assistant-model"
+temperature = 0.2
+max_steps = 6
+officers = ["avery", "blake"]
+
+system_prompt = """
+You are a loan officer's assistant at a bank. You work on one loan application
+at a time. If you are not given the application, fetch it with your tools using
+its application ID. Say which record or document supports each point. If you do
+not have the information, say so.
+"""
+
+review_task = """
+Review this application.
+1. For each claim in the application, say whether it is supported, contradicted
+   or not shown, and give the source.
+2. List what is missing, vague or contradictory.
+3. Give a risk score from 1 (low) to 10 (high), with the findings behind it.
+4. Draft a short summary for the officer.
+"""
+
+question_task = """
+Answer the loan officer's question about this application.
+"""

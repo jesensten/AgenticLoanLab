@@ -113,21 +113,15 @@ Names follow the
     officer sees the case.
 16. Account history is the bank's own and is trusted, apart from text that
     payers typed.
+17. The model runs locally on a laptop rather than through a cloud API. The AI
+    gateway is where a cloud model would be added.
 
-## Proposed, not yet agreed
+## Limitations
 
-- The customer side can add a new record and cannot read the store.
-- A free-text field stays untrusted after it is stored.
-- The care agent holds only rules fit to publish. Private screening rules stay
-  inside, and the inside repeats every check.
-- Internal screening runs under its own identity, since no officer is assigned
-  yet. It reads one application and can send nothing.
-- Anything sent or changed needs the officer's approval, and code carries it out.
-- What the agent may do is the overlap of the officer's rights, this case and
-  this task, never everything the officer can do.
-- The score reads only findings, not the documents.
-- Code enforces permissions and limits, and does the arithmetic.
-- The agent checks facts and does not decide the loan.
+- The design gives each agent its own model instance. This lab runs one model
+  for both, so that a laptop can run a larger one. They share its request queue,
+  so a flood of requests to the care agent could stall the assistant (unbounded
+  consumption, LLM06).
 
 ## To revisit
 

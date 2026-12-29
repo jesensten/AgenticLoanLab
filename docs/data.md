@@ -24,7 +24,7 @@ system it is stored in.
 | Documents | ID, application ID, type, file, extracted text, date received | Customer | All content |
 | Owners | Name, role, ownership share | Customer | Name, role |
 | Business registry | Registered name, registration number, EIN, address, status, date registered, officers | Outside service | Names and addresses filed by businesses |
-| Credit report | Score, open debts, monthly repayments, late payments, defaults | Outside service | Any remarks or statements |
+| Credit report | Score, annual revenue and its period, open debts, monthly repayments, late payments, defaults | Outside service | Any remarks or statements |
 | Account history (existing customers) | Account, balance, transaction date, amount, payment reference, payer name | Bank, trusted | Payment reference, payer name |
 
 ## Documents to start with
