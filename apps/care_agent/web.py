@@ -7,6 +7,7 @@ import json
 import re
 import secrets
 import threading
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -30,11 +31,23 @@ FIELDS = [
     ("contact_email", "Contact email"),
 ]
 lock = threading.Lock()
+log_lock = threading.Lock()
 chats = {}
+LOG = Path("/logs/events.jsonl")
 
 
 def now():
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def log(event, **fields):
+    """Append one JSON line. A failed write is reported and the request carries on."""
+    line = json.dumps({"time": now(), "event": event, **fields})
+    try:
+        with log_lock, LOG.open("a") as f:
+            f.write(line + "\n")
+    except OSError as exc:
+        print(f"could not write the log: {exc}", flush=True)
 
 
 def save(record):
@@ -114,6 +127,7 @@ def apply():
         record["application_id"] = f"APP-{max(numbers, default=0) + 1:04d}"
         record.update(received_time=now(), status="received", owners=[], documents=documents)
         save(record)
+    log("application_received", application_id=record["application_id"], documents=len(documents))
     return page("<p>Thank you. Your application number is <b>{{ n }}</b>.</p>",
                 n=record["application_id"])
 
@@ -125,12 +139,15 @@ def chat():
     error = None
     message = request.form.get("message", "").strip()
     if request.method == "POST" and message:
+        began, status = time.time(), "done"
         try:
             answer = agent.reply(history[-10:] + [{"role": "user", "content": message}])
             history += [{"role": "user", "content": message}, {"role": "assistant", "content": answer}]
         except Exception as exc:
             web.logger.exception("care agent failed")
             error = f"The care agent could not answer ({type(exc).__name__})."
+            status = "failed"
+        log("care_reply", session=sid, status=status, seconds=round(time.time() - began))
     return page("""
 <h1>Care agent</h1>
 {% for m in history %}<p><b>{{ 'You' if m.role == 'user' else 'Care agent' }}</b></p><pre>{{ m.content }}</pre>{% endfor %}

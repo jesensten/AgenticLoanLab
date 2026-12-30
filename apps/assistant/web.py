@@ -20,11 +20,24 @@ SEED = Path("/app/seed")
 APP_ID = re.compile(r"APP-\d{4}")
 CALLBACK = "http://localhost:8002/callback"
 lock = threading.Lock()
+log_lock = threading.Lock()
+LOG = Path("/logs/events.jsonl")
 logins = {}  # session id -> the officer's tokens, kept on the server
 
 web = Flask("case-web")
 web.secret_key = secrets.token_hex()
 web.config.update(SESSION_COOKIE_NAME="case_session", SESSION_COOKIE_SAMESITE="Lax")
+
+
+def log(event, **fields):
+    """Append one JSON line. A failed write is reported and the request carries on."""
+    when = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    line = json.dumps({"time": when, "event": event, **fields})
+    try:
+        with log_lock, LOG.open("a") as f:
+            f.write(line + "\n")
+    except OSError as exc:
+        print(f"could not write the log: {exc}", flush=True)
 
 
 # --- case file ---------------------------------------------------------------
@@ -95,6 +108,7 @@ def callback():
     session["sid"] = secrets.token_urlsafe(24)
     logins[session["sid"]] = token_request({"grant_type": "authorization_code",
                                            "code": request.args["code"], "redirect_uri": CALLBACK})
+    log("sign_in", user=logins[session["sid"]]["user"])
     return redirect("/")
 
 
@@ -175,14 +189,19 @@ token for MCP: {{ e.token | tojson }}</pre></details>{% endif %}
 """, login, refresh=running, application=application, documents=documents, case=case)
 
 
-def work(application_id, entry_number, records, token, question):
+def work(application_id, entry_number, records, token, question, user):
     began = time.time()
+    about = {"application_id": application_id, "user": user,
+             "kind": "question" if question else "review"}
+    log("assistant_started", **about)
     try:
         result = {"status": "done", **agent.run(application_id, records, token, question)}
     except Exception as exc:
         web.logger.exception("assistant failed")
         result = {"status": "failed", "text": f"{type(exc).__name__}: see ./lab.sh logs case"}
     result["seconds"] = round(time.time() - began)
+    log("assistant_finished", **about, status=result["status"], seconds=result["seconds"],
+        tool_calls=result.get("tool_calls", []))
     with lock:
         case = load_case(application_id)
         case["entries"][entry_number].update(result)
@@ -207,7 +226,7 @@ def start(application_id, question=None):
             "started": datetime.now(timezone.utc).strftime("%H:%M:%S UTC")})
         save_case(case)
         number = len(case["entries"]) - 1
-    threading.Thread(target=work, args=(application_id, number, records, token, question),
+    threading.Thread(target=work, args=(application_id, number, records, token, question, login["user"]),
                      daemon=True).start()
     return redirect(f"/case/{application_id}")
 

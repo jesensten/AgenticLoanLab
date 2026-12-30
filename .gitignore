@@ -1,7 +1,10 @@
 .venv/
 __pycache__/
 *.pyc
-logs/
+# keep the log folders, ignore what is written to them
+logs/**
+!logs/*/
+!logs/*/.gitkeep
 .env
 *.swp
 .claude/settings.local.json

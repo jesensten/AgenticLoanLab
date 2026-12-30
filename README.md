@@ -67,6 +67,7 @@ apps/            The applications
 services/
   mcp/           Tools (planned)
 controls/        Settings for the agents, gateway and identity; controls to come
+logs/            One JSON line per event; the log files are not committed
 harness/         Runs the stories and attacks (planned)
 data/            Mock data
 attacks/         Attacks (planned)

@@ -1,4 +1,5 @@
 .git
 .env
+logs
 CLAUDE.md
 data/answer_keys
