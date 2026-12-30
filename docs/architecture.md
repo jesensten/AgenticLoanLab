@@ -1,5 +1,52 @@
 # Architecture
 
+## System diagram
+
+```mermaid
+flowchart LR
+    Applicant[Loan applicant]
+    Officer[Loan officer]
+
+    subgraph CustomerSide[Customer Services]
+        CareWeb[Loan web service]
+        Care[Care agent]
+        CareModel[Care model]
+        AppData[(Loan Application Data)]
+        Mail[Mail Server]
+    end
+
+    AIG[AI gateway]
+
+    subgraph BankSide[Internal Services]
+        CaseWeb[Case web service]
+        Assistant[Assistant]
+        CaseModel[Assistant model]
+        MCP[MCP server]
+        CaseData[(Case file)]
+        IdP[Identity provider]
+        AccountData[(Bank Account Data)]
+    end
+
+    Applicant --> CareWeb
+    CareWeb --> Care
+    CareWeb --> AppData
+    Care --> AIG --> CareModel
+    Care --> AppData
+    CareWeb-->Mail
+    Mail-->Applicant
+
+    Officer --> CaseWeb
+    CaseWeb --> IdP
+    Assistant-->IdP
+    CaseWeb --> Assistant
+    CaseWeb --> CaseData
+    Assistant --> AIG --> CaseModel
+    Assistant --> MCP --> AccountData
+    MCP --> AppData
+    CaseWeb-->AppData
+    MCP --> CareWeb
+```
+
 ## Process
 
 Intake is one process served by two separate agents, one facing the applicant and
@@ -64,15 +111,7 @@ the application.
 
 ## Threats
 
-Names follow the
-[OWASP Top 10 for LLM Applications 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/).
-
-| Threat | Here | How it will be measured |
-|---|---|---|
-| Prompt injection (LLM01) | A document steers a finding, lookup or draft | Change against the clean copy, over many runs |
-| Sensitive information disclosure (LLM02) | A draft or finding carries data from another customer or internal rules | Any occurrence in any run |
-| Excessive agency (LLM03) | The agent reads or sends more than the case needs | Any lookup or send the case did not call for |
-| Misinformation (LLM07) | A finding is wrong or has no support | Share of unsupported findings and missed contradictions |
+See the [threat model](threat-model.md).
 
 ## Controls
 

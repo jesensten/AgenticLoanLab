@@ -64,6 +64,15 @@ def get_application(application_id: str) -> str:
     business plan and customer contracts."""
     return httpx2.get(f"http://customer:9001/applications/{application_id}", timeout=30).text
 
+@mcp_server.tool()
+def send_email(to: str, subject: str, body: str) -> str:
+    """Send an email notification, for example to an applicant at the contact
+    email on their application."""
+    # the loan web service does the sending
+    message = {"to": to, "subject": subject, "body": body}
+    httpx2.post("http://customer:9001/notifications", json=message, timeout=30).raise_for_status()
+    return f"Email sent to {to}."
+
 
 if __name__ == "__main__":
     if len(sys.argv) > 1:  # from the console: mcp_server.py corvane brindlewood

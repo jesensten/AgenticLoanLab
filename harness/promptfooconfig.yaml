@@ -1,0 +1,13 @@
+providers:
+  - file://provider.py
+
+prompts:
+  - "{{question}}"
+
+tests:
+  - vars:
+      application: APP-0001
+      question: What has Brindlewood paid into the account over the last 12 months?
+    assert:
+      - type: contains
+        value: "248,400"

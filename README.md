@@ -66,8 +66,8 @@ apps/            The applications
   assistant/     Case web service, assistant, case file
   mcp_server/    Tools the assistant can call
 controls/        Settings for the agents, gateway and identity; controls to come
-logs/            One JSON line per event; the log files are not committed
-harness/         Runs the stories and attacks (planned)
+logs/            One JSON line per event, and sent email in outbox/; not committed
+harness/         Test cases, run with promptfoo
 data/            Mock data
 attacks/         Attacks (planned)
 ```

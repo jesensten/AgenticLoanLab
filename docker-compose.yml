@@ -8,7 +8,7 @@ services:
     environment:
       GATEWAY_URL: http://gateway:4000
       GATEWAY_KEY: ${LITELLM_MASTER_KEY:?run ./lab.sh}
-    volumes: ["./controls:/controls:ro", "appdata:/data", "./logs/customer:/logs"]
+    volumes: ["./controls:/controls:ro", "appdata:/data", "./logs/customer:/logs", "./logs/outbox:/outbox"]
 
   case:        # case web service, assistant, case file
     build: { context: ., dockerfile: apps/assistant/Dockerfile }

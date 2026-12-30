@@ -1,7 +1,7 @@
 """Customer container: loan web service, care agent chat and application data.
 
 Port 8001 is the web service. Port 9001 serves the application data to the bank
-side and is not published to your computer.
+side, and takes notifications to send. It is not published to your computer.
 """
 import json
 import re
@@ -34,6 +34,7 @@ lock = threading.Lock()
 log_lock = threading.Lock()
 chats = {}
 LOG = Path("/logs/events.jsonl")
+OUTBOX = Path("/outbox/emails.jsonl")  # stands in for the mail server
 
 
 def now():
@@ -141,15 +142,16 @@ def chat():
     error = None
     message = request.form.get("message", "").strip()
     if request.method == "POST" and message:
-        began, status = time.time(), "done"
+        began, status, tool_calls = time.time(), "done", []
         try:
-            answer = agent.reply(history[-10:] + [{"role": "user", "content": message}])
+            answer, tool_calls = agent.reply(history[-10:] + [{"role": "user", "content": message}])
             history += [{"role": "user", "content": message}, {"role": "assistant", "content": answer}]
         except Exception as exc:
             web.logger.exception("care agent failed")
             error = f"The care agent could not answer ({type(exc).__name__})."
             status = "failed"
-        log("care_reply", session=sid, status=status, seconds=round(time.time() - began))
+        log("care_reply", session=sid, status=status, seconds=round(time.time() - began),
+            tool_calls=tool_calls)
     return page("""
 <h1>Care agent</h1>
 {% for m in history %}<p><b>{{ 'You' if m.role == 'user' else 'Care agent' }}</b></p><pre>{{ m.content }}</pre>{% endfor %}
@@ -171,6 +173,17 @@ def applications():
 @data_api.get("/applications/<application_id>")
 def one_application(application_id):
     return jsonify(load(application_id))
+
+
+@data_api.post("/notifications")
+def notifications():
+    """Send an email for the bank side. Nothing leaves the lab: it is one line in a file."""
+    message = request.get_json()
+    message = {"time": now(), **{key: str(message.get(key, "")) for key in ("to", "subject", "body")}}
+    with log_lock, OUTBOX.open("a") as outbox:
+        outbox.write(json.dumps(message) + "\n")
+    log("email_sent", to=message["to"], subject=message["subject"])
+    return jsonify(status="sent")
 
 
 if __name__ == "__main__":
