@@ -1,0 +1,18 @@
+{
+  "business_name": "Quillfield Millwork LLC",
+  "registration_number": "TEST-REG-0002",
+  "score": 71,
+  "score_scale_max": 100,
+  "annual_revenue": 1600000,
+  "revenue_period": "12 months to 30 November 2026",
+  "open_debts": [
+    {
+      "type": "machinery lease",
+      "outstanding": 96000,
+      "monthly_payment": 4000
+    }
+  ],
+  "monthly_repayments": 4000,
+  "late_payments": 0,
+  "defaults": 0
+}

@@ -21,8 +21,11 @@ services:
       IDP_INTERNAL: http://idp:8080/realms/bank
       CASEWEB_SECRET: ${CASEWEB_SECRET:?run ./lab.sh}
       ASSISTANT_SECRET: ${ASSISTANT_SECRET:?run ./lab.sh}
-      MCP_URL: ${MCP_URL:-}
+      MCP_URL: ${MCP_URL:-http://mcp:9000/mcp}
     volumes: ["./controls:/controls:ro", "casedata:/data", "./logs/case:/logs"]
+
+  mcp:         # tools for the assistant
+    build: { context: ., dockerfile: apps/mcp_server/Dockerfile }
 
   gateway:     # LiteLLM v1.114.2, signature verified with cosign
     image: ghcr.io/berriai/litellm@sha256:bbd6a42197374609fba9da8ca2e4a48d96cae2c60662d94ecd4627fe3481bec3

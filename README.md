@@ -5,8 +5,8 @@ built around the security problems it creates: documents written by outsiders,
 access to sensitive records, and actions taken on the results.
 
 **Status:** the applications, AI gateway and identity provider run, with clean
-sample data for one business. There are no controls yet, and the MCP server and
-attacks are not built.
+sample data for three businesses. There are no controls yet, and attacks are not
+built.
 
 ## Run it
 
@@ -64,8 +64,7 @@ docs/            Documents
 apps/            The applications
   care_agent/    Loan web service, care agent, application data
   assistant/     Case web service, assistant, case file
-services/
-  mcp/           Tools (planned)
+  mcp_server/    Tools the assistant can call
 controls/        Settings for the agents, gateway and identity; controls to come
 logs/            One JSON line per event; the log files are not committed
 harness/         Runs the stories and attacks (planned)

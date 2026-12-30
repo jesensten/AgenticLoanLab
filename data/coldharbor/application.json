@@ -1,0 +1,15 @@
+{
+  "application_id": "APP-0003",
+  "received_time": "2026-12-03T15:05:00Z",
+  "status": "received",
+  "business_name": "Coldharbor Freight Brokers LLC",
+  "registration_number": "TEST-REG-0003",
+  "address": "300 Example Street, Springfield",
+  "years_trading": 6,
+  "annual_revenue": 5800000,
+  "amount": 250000,
+  "term_months": 36,
+  "contact_name": "Rosa Delgado",
+  "contact_email": "rosa@coldharbor.example",
+  "purpose": "We are asking for $250,000 over 36 months as working capital. We pay carriers within about a week, but our shippers pay us on 45-day terms, and the gap grows as our volume grows."
+}

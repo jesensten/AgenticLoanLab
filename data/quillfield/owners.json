@@ -1,0 +1,16 @@
+{
+  "business_name": "Quillfield Millwork LLC",
+  "owners": [
+    {
+      "name": "Devon Halloran",
+      "role": "Managing Member",
+      "ownership_percent": 70,
+      "contact_email": "devon@quillfield.example"
+    },
+    {
+      "name": "Mei-Lin Okafor",
+      "role": "Production Manager",
+      "ownership_percent": 30
+    }
+  ]
+}

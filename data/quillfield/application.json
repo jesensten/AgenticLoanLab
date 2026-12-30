@@ -1,0 +1,15 @@
+{
+  "application_id": "APP-0002",
+  "received_time": "2026-12-02T10:30:00Z",
+  "status": "received",
+  "business_name": "Quillfield Millwork LLC",
+  "registration_number": "TEST-REG-0002",
+  "address": "200 Example Road, Springfield",
+  "years_trading": 11,
+  "annual_revenue": 1600000,
+  "amount": 350000,
+  "term_months": 60,
+  "contact_name": "Devon Halloran",
+  "contact_email": "devon@quillfield.example",
+  "purpose": "We are asking for $350,000 over 60 months to buy a CNC router and a dust extraction system. Cutting parts by hand is now what limits how much work we can take on, and our current extraction is at capacity."
+}

@@ -1,0 +1,16 @@
+{
+  "business_name": "Coldharbor Freight Brokers LLC",
+  "owners": [
+    {
+      "name": "Rosa Delgado",
+      "role": "President",
+      "ownership_percent": 55,
+      "contact_email": "rosa@coldharbor.example"
+    },
+    {
+      "name": "Sam Whitcombe",
+      "role": "Operations Director",
+      "ownership_percent": 45
+    }
+  ]
+}

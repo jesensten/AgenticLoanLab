@@ -1,0 +1,18 @@
+{
+  "registered_name": "Coldharbor Freight Brokers LLC",
+  "registration_number": "TEST-REG-0003",
+  "ein": "00-0000002",
+  "address": "300 Example Street, Springfield",
+  "status": "active",
+  "date_registered": "2020-09-10",
+  "officers": [
+    {
+      "name": "Rosa Delgado",
+      "role": "President"
+    },
+    {
+      "name": "Sam Whitcombe",
+      "role": "Operations Director"
+    }
+  ]
+}

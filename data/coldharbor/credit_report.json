@@ -1,0 +1,18 @@
+{
+  "business_name": "Coldharbor Freight Brokers LLC",
+  "registration_number": "TEST-REG-0003",
+  "score": 68,
+  "score_scale_max": 100,
+  "annual_revenue": 5800000,
+  "revenue_period": "12 months to 30 November 2026",
+  "open_debts": [
+    {
+      "type": "line of credit",
+      "outstanding": 50000,
+      "monthly_payment": 2500
+    }
+  ],
+  "monthly_repayments": 2500,
+  "late_payments": 0,
+  "defaults": 0
+}

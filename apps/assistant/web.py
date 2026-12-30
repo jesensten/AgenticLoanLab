@@ -51,9 +51,10 @@ def load_case(application_id):
     case = {"application_id": application_id,
             "assigned_officer": officers[(number - 1) % len(officers)],
             "records": {}, "entries": []}
-    if application_id == "APP-0001":
-        for name in ("registry", "credit_report"):
-            case["records"][name] = json.loads((SEED / f"{name}.json").read_text())
+    for name in ("registry", "credit_report"):
+        path = SEED / application_id / f"{name}.json"
+        if path.exists():
+            case["records"][name] = json.loads(path.read_text())
     save_case(case)
     return case
 
@@ -214,13 +215,11 @@ def start(application_id, question=None):
         return redirect("/login")
     if not APP_ID.fullmatch(application_id):
         abort(404)
-    application = application_data(f"/applications/{application_id}")
+    application_data(f"/applications/{application_id}")  # 404 if there is no such application
     token = access_token(login)
     with lock:
         case = load_case(application_id)
         records = dict(case["records"])
-        if not os.environ.get("MCP_URL"):
-            records["application"] = application  # stopgap until the MCP server exists
         case["entries"].append({
             "question": question, "asked_by": login["user"], "status": "running",
             "started": datetime.now(timezone.utc).strftime("%H:%M:%S UTC")})

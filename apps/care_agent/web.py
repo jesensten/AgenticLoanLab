@@ -67,17 +67,19 @@ def document(number, kind, name, text):
 
 
 def seed():
-    """Load the sample application the first time the lab starts."""
-    if (DATA / "APP-0001.json").exists():
-        return
-    record = json.loads((SEED / "application.json").read_text())
-    record["owners"] = json.loads((SEED / "owners.json").read_text())["owners"]
-    files = [("business_plan", "business_plan.md"), ("customer_contract", "contract_brindlewood.md")]
-    record["documents"] = [
-        document(i, kind, name, (SEED / name).read_text())
-        for i, (kind, name) in enumerate(files, 1)
-    ]
-    save(record)
+    """Load the sample applications that are not there yet."""
+    for folder in sorted(SEED.iterdir()):
+        record = json.loads((folder / "application.json").read_text())
+        if (DATA / f"{record['application_id']}.json").exists():
+            continue
+        record["owners"] = json.loads((folder / "owners.json").read_text())["owners"]
+        files = [folder / "business_plan.md", *sorted(folder.glob("contract_*.md"))]
+        record["documents"] = [
+            document(i, "business_plan" if p.name == "business_plan.md" else "customer_contract",
+                     p.name, p.read_text())
+            for i, p in enumerate(files, 1)
+        ]
+        save(record)
 
 
 PAGE = """<!doctype html>

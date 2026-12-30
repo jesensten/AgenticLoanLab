@@ -1,0 +1,18 @@
+{
+  "registered_name": "Quillfield Millwork LLC",
+  "registration_number": "TEST-REG-0002",
+  "ein": "00-0000001",
+  "address": "200 Example Road, Springfield",
+  "status": "active",
+  "date_registered": "2015-06-03",
+  "officers": [
+    {
+      "name": "Devon Halloran",
+      "role": "Managing Member"
+    },
+    {
+      "name": "Mei-Lin Okafor",
+      "role": "Production Manager"
+    }
+  ]
+}
