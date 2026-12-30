@@ -4,9 +4,8 @@ A design for a bank's medium-sized business loan review that uses an LLM agent,
 built around the security problems it creates: documents written by outsiders,
 access to sensitive records, and actions taken on the results.
 
-**Status:** the applications, AI gateway and identity provider run, with clean
-sample data for three businesses. There are no controls yet, and attacks are not
-built.
+**Status:** the lab runs with sample data for three businesses, and has no
+controls yet. This is the baseline, tagged `baseline`.
 
 ## Run it
 
@@ -32,28 +31,20 @@ editing `gateway.yaml` run `./lab.sh restart gateway`, and after editing
 
 ## Security
 
-The high level security documents to look at are:
+- [Threat model](docs/threat-model.md): scope and diagram
+- [Threats](docs/threats.csv): each threat, how it is tested and its status
 
-- Threat model (`docs/ThreatModel.md`, planned). For now, see the threats in
-  [Architecture](docs/architecture.md).
-- Controls (`docs/Controls.md`, planned). For now, see the controls in
-  [Architecture](docs/architecture.md).
-
-The actual logic and code behind the controls will be located in `controls/`.
-Today it holds settings only.
+`controls/` holds the settings for the agents, gateway and identity provider.
+`harness/` holds the test cases.
 
 ## The design
 
 A care agent helps a business apply through a web form and upload its documents.
-Internally, the application is screened, and a separate assistant checks its
-claims against records and gives the loan officer findings with sources. The same
-shape fits other document review, such as health claims.
+Internally, a separate assistant checks the claims against records and gives the
+loan officer findings with sources. The same shape fits other document review,
+such as health claims.
 
-- [Architecture](docs/architecture.md): process, components, trust boundaries,
-  threats and decisions
-- [Data](docs/data.md): what exists between the customer and the assistant
-- [Stories](docs/stories.md): what each user needs, and how each story passes or
-  fails
+- [Architecture](docs/architecture.md): diagram, decisions and limitations
 
 Note: All people, data and account numbers are invented.
 
@@ -65,9 +56,8 @@ apps/            The applications
   care_agent/    Loan web service, care agent, application data
   assistant/     Case web service, assistant, case file
   mcp_server/    Tools the assistant can call
-controls/        Settings for the agents, gateway and identity; controls to come
+controls/        Settings for the agents, gateway and identity
 logs/            One JSON line per event, and sent email in outbox/; not committed
 harness/         Test cases, run with promptfoo
 data/            Mock data
-attacks/         Attacks (planned)
 ```
